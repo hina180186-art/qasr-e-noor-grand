@@ -1,0 +1,376 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #0d0d0d;
+  --color-surface: #161518;
+  --color-surface-elevated: #1e1c20;
+  --color-gold: #d4af37;
+  --color-gold-hover: #e2c158;
+  --color-line: #2a2722;
+  --color-line-strong: #403a31;
+  --color-ivory: #f5f1e8;
+  --color-muted: #a7a093;
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0d0d0d;
+  --surface: #161518;
+  --surface-elevated: #1e1c20;
+  --gold: #d4af37;
+  --gold-hover: #e2c158;
+  --line: #2a2722;
+  --line-strong: #403a31;
+  --ivory: #f5f1e8;
+  --muted: #a7a093;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ivory);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ivory);
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Branded selection & thin architectural scrollbar */
+::selection {
+  background-color: var(--gold);
+  color: #0d0d0d;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2f2b24;
+  border: 2px solid #0d0d0d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8a7330;
+}
+
+/* Native tabular figures across all prices, capacities, dates, and calculators */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Prevent iOS Safari input auto-zoom without disabling accessibility pinch-zoom */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+@media (min-width: 768px) {
+  input.desktop-compact,
+  select.desktop-compact {
+    font-size: 14px;
+  }
+}
+
+/* Fast touch response and prevent accidental long-press selection on controls */
+button,
+a,
+[role="button"],
+[role="tab"] {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"],
+[role="tab"],
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Visible keyboard focus ring in champagne gold */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Editorial button baseline */
+.btn-gold {
+  background-color: var(--gold);
+  color: #0d0d0d;
+  border: 1px solid var(--gold);
+  transition: background-color 150ms var(--ease-editorial), border-color 150ms var(--ease-editorial), transform 100ms var(--ease-editorial);
+}
+
+.btn-gold:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-gold:hover {
+    background-color: var(--gold-hover);
+    border-color: var(--gold-hover);
+  }
+}
+
+.btn-hairline {
+  background-color: transparent;
+  color: var(--ivory);
+  border: 1px solid var(--line-strong);
+  transition: border-color 150ms var(--ease-editorial), background-color 150ms var(--ease-editorial), color 150ms var(--ease-editorial), transform 100ms var(--ease-editorial);
+}
+
+.btn-hairline:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-hairline:hover {
+    border-color: var(--gold);
+    background-color: rgba(212, 175, 55, 0.06);
+  }
+}
+
+/* Accessible native date picker styling on dark background */
+input[type="date"] {
+  color-scheme: dark;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.88;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* Architectural custom range input with 44px touch height */
+.venue-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.venue-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: transparent;
+}
+
+.venue-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  width: 22px;
+  margin-top: -10px;
+  background: var(--gold);
+  border: 2px solid #0d0d0d;
+  box-shadow: 0 0 0 1px var(--gold);
+  border-radius: 1px;
+  transition: transform 120ms var(--ease-editorial);
+}
+
+.venue-slider:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+.venue-slider::-moz-range-track {
+  height: 2px;
+  background: transparent;
+}
+
+.venue-slider::-moz-range-thumb {
+  height: 22px;
+  width: 22px;
+  background: var(--gold);
+  border: 2px solid #0d0d0d;
+  box-shadow: 0 0 0 1px var(--gold);
+  border-radius: 1px;
+  transition: transform 120ms var(--ease-editorial);
+}
+
+/* Subtle GPU-composited reveal animation */
+.reveal-block {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-block[data-ready="true"] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 550ms var(--ease-editorial), transform 550ms var(--ease-editorial);
+}
+
+.reveal-block[data-ready="true"][data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Smooth panel switch fade */
+@keyframes panelFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.panel-fade {
+  animation: panelFade 280ms var(--ease-editorial) both;
+}
+
+/* Pure CSS Accordion grid reveal */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms var(--ease-editorial);
+}
+
+.accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Safe-area bottom padding helper for mobile bar */
+.safe-bottom-bar {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-block[data-ready="true"],
+  .reveal-block[data-ready="true"][data-visible="true"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .panel-fade {
+    animation: none;
+  }
+
+  .accordion-content,
+  .btn-gold,
+  .btn-hairline {
+    transition: none;
+  }
+}
+
+/* Dedicated ink-saving printable family receipt stylesheet */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-receipt {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1.5px solid #222222 !important;
+    box-shadow: none !important;
+    padding: 24px !important;
+    margin: 0 auto !important;
+    max-width: 100% !important;
+    page-break-inside: avoid;
+  }
+
+  .print-receipt * {
+    color: #111111 !important;
+    border-color: #d4d0c8 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .print-receipt .print-accent {
+    color: #7a5c12 !important;
+  }
+
+  .print-receipt .print-badge {
+    border: 1px solid #7a5c12 !important;
+    background: #faf6eb !important;
+    color: #5c4309 !important;
+  }
+
+  .print-receipt .print-total-row {
+    background: #f7f4ec !important;
+    border-top: 1.5px solid #111111 !important;
+    border-bottom: 1.5px solid #111111 !important;
+  }
+
+  .print-receipt .print-muted {
+    color: #524d45 !important;
+  }
+
+  /* Crisp dark-ink monochrome BrandLogo rendering for white-paper printing */
+  .print-receipt .brand-mark-bg {
+    fill: #ffffff !important;
+  }
+
+  .print-receipt .brand-mark-stroke {
+    stroke: #111111 !important;
+    stroke-opacity: 1 !important;
+  }
+
+  .print-receipt .brand-mark-dot {
+    fill: #7a5c12 !important;
+  }
+
+  .print-receipt .brand-mark-text {
+    fill: #111111 !important;
+  }
+
+  .print-receipt .brand-wordmark {
+    color: #111111 !important;
+  }
+
+  .print-receipt .brand-subword {
+    color: #7a5c12 !important;
+  }
+}

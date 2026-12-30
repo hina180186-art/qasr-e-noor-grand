@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" fill="#0D0D0D" />
+  <rect x="3" y="3" width="58" height="58" fill="none" stroke="#D4AF37" stroke-width="2" />
+  <path d="M14 51 V30 C14 19 22 12 32 12 C42 12 50 19 50 30 V51" fill="none" stroke="#D4AF37" stroke-width="2.2" />
+  <text x="32" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="600" letter-spacing="0.5" fill="#F5F1E8">QN</text>
+</svg>
