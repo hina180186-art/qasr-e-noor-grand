@@ -128,7 +128,7 @@ export const venueConfig = {
     url: process.env.NEXT_PUBLIC_SHEET_WEBHOOK_URL ?? "",
   },
 
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://qasr-e-noor-demo.pages.dev",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://qasr-e-noor-grand.vercel.app",
 
   attribution: {
     prefix: "Demo Showcase Built by",

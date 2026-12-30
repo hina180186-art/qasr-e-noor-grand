@@ -6,6 +6,9 @@ import { Navbar } from "@/components/Navbar";
 import { venueConfig } from "@/config/venueConfig";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "/book/",
+  },
   title: "Event Quote & Date-Hold Wizard",
   description: `Build an instant indicative PKR estimate for ${venueConfig.brand.name} including guest count, menu tier, standby generator backup, stage decor, and Section 236CB tax.`,
 };

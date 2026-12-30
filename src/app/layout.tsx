@@ -27,6 +27,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(venueConfig.siteUrl),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: `${venueConfig.brand.name} — ${venueConfig.brand.tagline}`,
     template: `%s | ${venueConfig.brand.name}`,
